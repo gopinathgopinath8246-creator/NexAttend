@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in · NexAttend{% endblock %}
+{% block content %}
+<section class="login-card">
+  <p class="eyebrow">ATTENDANCE MANAGEMENT</p>
+  <h1>Welcome to NexAttend</h1>
+  <p class="muted">Sign in with your administrator account.</p>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <label>{{ form.username.label }}{{ form.username(class_="field", autocomplete="username") }}</label>
+    <label>{{ form.password.label }}{{ form.password(class_="field", autocomplete="current-password") }}</label>
+    {{ form.submit(class_="button full") }}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Attendance · NexAttend{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">DAILY RECORD</p><h1>Attendance</h1><p class="muted">Attendance can be marked for today. Choose a date below to review records.</p></div></div>
+<section class="panel">
+<form method="get" class="date-form"><label for="date">View date</label><input class="field" id="date" type="date" name="date" value="{{ chosen_date.isoformat() }}"><button class="button secondary">View</button></form>
+<h2>{{ chosen_date.strftime('%d %B %Y') }}</h2>
+{% if students %}
+<div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Student</th><th>Status / action</th></tr></thead><tbody>
+{% for student in students %}<tr><td>{{ student.roll_no }}</td><td>{{ student.name }}</td><td>
+{% if student.id in present_ids %}<span class="status">Present</span>
+{% elif chosen_date == today %}
+<form method="post" class="inline-form">{{ form.hidden_tag() }}<input type="hidden" name="student_id" value="{{ student.id }}"><button class="button small">Mark present</button></form>
+{% else %}<span class="muted">Not marked</span>{% endif %}
+</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">Add students before taking attendance.</p>{% endif %}
+</section>
+{% endblock %}
