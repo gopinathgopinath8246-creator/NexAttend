@@ -13,6 +13,8 @@ services:
         sync: false
       - key: DB_PATH
         value: /var/data/nexattend.db
+      - key: DATA_DIR
+        value: /var/data
     disk:
       name: nexattend-data
       mountPath: /var/data

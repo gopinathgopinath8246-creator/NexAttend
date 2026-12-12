@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Face Attendance · NexAttend{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ATTENDANCE / FACE RECOGNITION</div><h1>Face <span class="red">Attendance</span></h1><p class="muted">Recognize a registered student to mark attendance present.</p></div><span class="live-label"><i class="live-dot"></i> CAMERA READY</span></div>
+<div class="camera-layout"><section class="panel camera-panel"><div class="camera-frame"><video id="camera" autoplay playsinline muted></video><canvas id="captureCanvas" hidden></canvas><div id="cameraPlaceholder" class="camera-placeholder">CAMERA PREVIEW</div></div><div class="camera-actions"><button type="button" class="button" id="startCamera">Start Camera</button><button type="button" class="button secondary" id="recognizeFace" disabled>Recognize & Mark</button></div><p class="hint" id="cameraStatus">Position one registered student in the camera frame.</p></section><section class="panel result-panel"><div class="eyebrow">RECOGNITION RESULT</div><div id="resultIcon" class="result-icon">◎</div><h2 id="resultTitle">Ready to scan</h2><p class="muted" id="resultMessage">Start the camera and select Recognize & Mark.</p><div class="result-rule"></div><p class="hint">Only a sufficiently close match is accepted. If recognition fails, use your institution's manual attendance procedure.</p></section></div>
+<script src="{{ url_for('static', filename='js/recognize.js') }}"></script>
+{% endblock %}

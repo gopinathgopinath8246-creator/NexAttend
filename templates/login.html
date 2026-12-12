@@ -1,15 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Sign in · NexAttend{% endblock %}
+{% block title %}Admin Login · NexAttend{% endblock %}
 {% block content %}
-<section class="login-card">
-  <p class="eyebrow">ATTENDANCE MANAGEMENT</p>
-  <h1>Welcome to NexAttend</h1>
-  <p class="muted">Sign in with your administrator account.</p>
-  <form method="post">
-    {{ form.hidden_tag() }}
-    <label>{{ form.username.label }}{{ form.username(class_="field", autocomplete="username") }}</label>
-    <label>{{ form.password.label }}{{ form.password(class_="field", autocomplete="current-password") }}</label>
+<div class="login-wrap">
+  <div class="login-brand"><span class="brand-mark large">N</span><div>NEX<span class="red">ATTEND</span><small>SMART ATTENDANCE SYSTEM</small></div></div>
+  <section class="login-card"><div class="eyebrow">ADMINISTRATOR PORTAL</div><h1>Welcome <span class="red">Back.</span></h1><p class="muted">Sign in to manage student attendance.</p>
+  <form method="post">{{ form.hidden_tag() }}
+    <label>{{ form.username.label }}{{ form.username(class_="field", placeholder="Enter admin username", autocomplete="username") }}</label>
+    <label>{{ form.password.label }}{{ form.password(class_="field", placeholder="Enter password", autocomplete="current-password") }}</label>
     {{ form.submit(class_="button full") }}
-  </form>
-</section>
+  </form><p class="secure-note">▣ &nbsp; AUTHORIZED PERSONNEL ONLY</p></section>
+</div>
 {% endblock %}

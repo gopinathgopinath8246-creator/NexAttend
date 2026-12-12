@@ -1,17 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Students · NexAttend{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">DIRECTORY</p><h1>Students</h1><p class="muted">Add and view student records.</p></div></div>
-<div class="two-column">
-<section class="panel"><h2>Add a student</h2><form method="post">
-  {{ form.hidden_tag() }}
-  <label>{{ form.roll_no.label }}{{ form.roll_no(class_="field", placeholder="e.g. STU001") }}</label>
-  <label>{{ form.name.label }}{{ form.name(class_="field", placeholder="Student name") }}</label>
-  {{ form.submit(class_="button") }}
-</form></section>
-<section class="panel"><h2>Student list <span class="count">{{ students|length }}</span></h2>
-{% if students %}<div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Name</th></tr></thead><tbody>
-{% for student in students %}<tr><td>{{ student.roll_no }}</td><td>{{ student.name }}</td></tr>{% endfor %}
-</tbody></table></div>{% else %}<p class="empty">No students added yet.</p>{% endif %}
-</section></div>
+<div class="page-heading"><div><div class="eyebrow">MANAGEMENT / STUDENTS</div><h1>Student <span class="red">Management</span></h1><p class="muted">Register students and enroll their face samples.</p></div></div>
+<div class="two-col">
+<section class="panel"><div class="eyebrow">NEW RECORD</div><h2>Register Student</h2><form method="post">{{ form.hidden_tag() }}
+<label>{{ form.name.label }}{{ form.name(class_="field", placeholder="Enter full name") }}</label>
+<label>{{ form.roll_no.label }}{{ form.roll_no(class_="field", placeholder="e.g. 23CS001") }}</label>
+<label>{{ form.mobile.label }}{{ form.mobile(class_="field", placeholder="Enter mobile number", inputmode="tel") }}</label>
+{{ form.submit(class_="button full") }}</form><p class="hint">After saving the details, you will be asked to capture face samples.</p></section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">DIRECTORY</div><h2>Registered Students</h2></div><span class="count">{{ students|length }} TOTAL</span></div>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NO.</th><th>MOBILE</th><th>FACE / ACTION</th></tr></thead><tbody>
+{% for student in students %}<tr><td>{{ student.name }}</td><td>{{ student.roll_no }}</td><td>{{ student.mobile }}</td><td><a class="mini-link" href="{{ url_for('register_face', student_id=student.id) }}">Enroll face</a><form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" onsubmit="return confirm('Delete this student, attendance and face samples?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="delete-btn">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">No students registered yet.</div>{% endif %}</section></div>
 {% endblock %}

@@ -1,21 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Dashboard · NexAttend{% endblock %}
 {% block content %}
-<div class="page-heading">
-  <div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">{{ today.strftime('%A, %d %B %Y') }}</p></div>
-  <a class="button" href="{{ url_for('attendance') }}">Take attendance</a>
-</div>
+<div class="page-heading"><div><div class="eyebrow">OVERVIEW / DASHBOARD</div><h1>Admin <span class="red">Dashboard</span></h1><p class="muted">Monitor student records and daily attendance.</p></div><a class="button" href="{{ url_for('recognize') }}">◎ &nbsp; Take Attendance</a></div>
 <div class="stats">
-  <section class="stat"><span>Total students</span><strong>{{ total_students }}</strong></section>
-  <section class="stat"><span>Present today</span><strong>{{ present_today }}</strong></section>
-  <section class="stat"><span>Not yet marked</span><strong>{{ total_students - present_today }}</strong></section>
+  <div class="stat"><div class="stat-icon">♙</div><span>TOTAL STUDENTS</span><strong>{{ total_students }}</strong><small>Registered students</small></div>
+  <div class="stat"><div class="stat-icon">✓</div><span>PRESENT TODAY</span><strong>{{ present_today }}</strong><small>Attendance confirmed</small></div>
+  <div class="stat"><div class="stat-icon">◷</div><span>NOT MARKED</span><strong>{{ [total_students-present_today, 0]|max }}</strong><small>Awaiting attendance</small></div>
 </div>
-<section class="panel">
-  <div class="panel-heading"><h2>Today's attendance</h2><a href="{{ url_for('export_csv') }}">Download CSV</a></div>
-  {% if recent %}
-  <div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Student</th><th>Status</th></tr></thead><tbody>
-  {% for record in recent %}<tr><td>{{ record.student.roll_no }}</td><td>{{ record.student.name }}</td><td><span class="status">Present</span></td></tr>{% endfor %}
-  </tbody></table></div>
-  {% else %}<p class="empty">No attendance has been marked today.</p>{% endif %}
-</section>
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">LIVE OVERVIEW</div><h2>Today's Attendance</h2></div><a class="text-link" href="{{ url_for('attendance') }}">View all →</a></div>
+{% if recent %}<div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>TIME</th><th>STATUS</th></tr></thead><tbody>{% for record in recent %}<tr><td>{{ record.student.roll_no }}</td><td>{{ record.student.name }}</td><td>{{ record.marked_at.strftime('%I:%M %p') }}</td><td><span class="status">● PRESENT</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">No attendance marked today. Start with Face Attendance.</div>{% endif %}</div>
 {% endblock %}
