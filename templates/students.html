@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Students · NexAttend{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">DIRECTORY</p><h1>Students</h1><p class="muted">Add and view student records.</p></div></div>
+<div class="two-column">
+<section class="panel"><h2>Add a student</h2><form method="post">
+  {{ form.hidden_tag() }}
+  <label>{{ form.roll_no.label }}{{ form.roll_no(class_="field", placeholder="e.g. STU001") }}</label>
+  <label>{{ form.name.label }}{{ form.name(class_="field", placeholder="Student name") }}</label>
+  {{ form.submit(class_="button") }}
+</form></section>
+<section class="panel"><h2>Student list <span class="count">{{ students|length }}</span></h2>
+{% if students %}<div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Name</th></tr></thead><tbody>
+{% for student in students %}<tr><td>{{ student.roll_no }}</td><td>{{ student.name }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">No students added yet.</p>{% endif %}
+</section></div>
+{% endblock %}

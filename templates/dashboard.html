@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · NexAttend{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1><p class="muted">{{ today.strftime('%A, %d %B %Y') }}</p></div>
+  <a class="button" href="{{ url_for('attendance') }}">Take attendance</a>
+</div>
+<div class="stats">
+  <section class="stat"><span>Total students</span><strong>{{ total_students }}</strong></section>
+  <section class="stat"><span>Present today</span><strong>{{ present_today }}</strong></section>
+  <section class="stat"><span>Not yet marked</span><strong>{{ total_students - present_today }}</strong></section>
+</div>
+<section class="panel">
+  <div class="panel-heading"><h2>Today's attendance</h2><a href="{{ url_for('export_csv') }}">Download CSV</a></div>
+  {% if recent %}
+  <div class="table-wrap"><table><thead><tr><th>Roll number</th><th>Student</th><th>Status</th></tr></thead><tbody>
+  {% for record in recent %}<tr><td>{{ record.student.roll_no }}</td><td>{{ record.student.name }}</td><td><span class="status">Present</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No attendance has been marked today.</p>{% endif %}
+</section>
+{% endblock %}
